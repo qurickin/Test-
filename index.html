@@ -112,9 +112,6 @@
             <button id="dropLibraryBtn" type="button" class="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
               <i data-lucide="bookmark-check" class="w-4 h-4 text-[#1A286D]"></i> My Library
             </button>
-            <button id="dropReferralBtn" type="button" class="w-full px-4 py-2.5 text-left text-xs font-bold text-[#1A286D] hover:bg-[#EEF1FA] flex items-center gap-2">
-              <i data-lucide="gift" class="w-4 h-4 text-emerald-600"></i> Referral Program
-            </button>
             <button id="dropLogoutBtn" type="button" class="w-full text-left px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 flex items-center gap-2">
               <i data-lucide="log-out" class="w-4 h-4"></i> Sign Out
             </button>
@@ -138,10 +135,6 @@
         <button id="mobileLoginBtn" type="button" class="w-full px-3 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-sm font-semibold text-center transition-colors">Login</button>
         <button id="mobileRegisterBtn" type="button" class="w-full px-3 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold text-center transition-colors">Register</button>
       </div>
-      <button id="mobileReferralBtn" type="button" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-amber-300 hover:bg-white/10 flex items-center justify-between">
-        <span>Referral Program</span>
-        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950 font-extrabold">Earn ₹</span>
-      </button>
       <button type="button" data-nav="admin" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold">Admin Panel</button>
     </div>
   </header>
@@ -435,6 +428,9 @@
 
     <!-- ==================== MY LIBRARY VIEW ==================== -->
     <section id="view-library" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6 fade-up">
+      <button id="libBackBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-[#1A286D] text-xs sm:text-sm font-bold shadow-xs transition-colors">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i> Back to Explore
+      </button>
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-[#1A286D]">Learner Workspace</span>
@@ -759,10 +755,6 @@
             <input id="regDob" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A286D]/20 focus:border-[#1A286D] bg-white" />
           </div>
           <div>
-            <label for="regRefCode" class="block text-xs font-bold text-slate-700 mb-1">Referral Code (Optional)</label>
-            <input id="regRefCode" type="text" placeholder="e.g. LV-RAHUL12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm uppercase tracking-wider font-semibold focus:outline-none focus:ring-2 focus:ring-[#1A286D]/20 focus:border-[#1A286D] bg-white" />
-          </div>
-          <div>
             <label for="regPassword" class="block text-xs font-bold text-slate-700 mb-1">Password (min 6 chars)</label>
             <div class="relative">
               <input id="regPassword" type="password" required minlength="6" placeholder="Create password" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A286D]/20 focus:border-[#1A286D]" />
@@ -963,149 +955,157 @@
   </div>
 
   <!-- Full-Screen UPI Payment & Submit Checkout (No Details Form — Direct Pay & Verify) -->
-  <div id="upiCheckoutOverlay" class="hidden fixed inset-0 z-50 bg-[#EEF0F8] overflow-y-auto flex flex-col fade-up">
+  <div id="upiCheckoutOverlay" class="hidden fixed inset-0 z-50 bg-[#EEF0F8] overflow-y-auto overflow-x-hidden flex flex-col fade-up">
     <!-- Top Header -->
-    <header class="bg-white border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between sticky top-0 z-20 shrink-0">
-      <button id="upiBackBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-700 hover:bg-slate-100 transition-colors" aria-label="Go Back">
-        <i data-lucide="chevron-left" class="w-5 h-5"></i>
-      </button>
-      <div class="flex items-center gap-2">
-        <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
-        <span class="text-base font-extrabold text-[#1A286D] tracking-tight">Securely Payment</span>
+    <header class="bg-white border-b border-slate-200 h-16 sticky top-0 z-20 shrink-0 w-full">
+      <div class="w-full max-w-4xl mx-auto h-full px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
+        <button id="upiBackBtn" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-bold transition-colors shrink-0" aria-label="Go Back">
+          <i data-lucide="chevron-left" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span>Back</span>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+          <span class="text-sm sm:text-base font-extrabold text-[#1A286D] tracking-tight truncate">Securely Payment</span>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0" title="Secure UPI Payment">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+        </span>
       </div>
-      <span class="w-9 h-9 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center" title="Secure UPI Payment">
-        <i data-lucide="lock" class="w-4 h-4"></i>
-      </span>
     </header>
 
-    <div class="flex-1 w-full max-w-lg mx-auto px-4 sm:px-6 py-6 flex flex-col">
+    <div class="flex-1 w-full max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-7 flex flex-col min-w-0">
       <!-- SCREEN 1: UPI PAYMENT (QR + TIMER + UPI APPS) -->
-      <section id="upiStepPay" class="flex-1 flex flex-col gap-4">
-        <!-- Customer Trust Strip -->
-        <div class="grid grid-cols-3 gap-2 bg-white border border-emerald-200/80 rounded-2xl p-2.5 shadow-sm text-center">
-          <div class="flex flex-col items-center gap-1">
-            <span class="w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
-            <span class="text-[10px] font-bold text-slate-700 leading-tight">100% Safe UPI</span>
-          </div>
-          <div class="flex flex-col items-center gap-1 border-x border-slate-100">
-            <span class="w-7 h-7 rounded-full bg-[#EEF1FA] text-[#1A286D] flex items-center justify-center"><i data-lucide="badge-check" class="w-4 h-4"></i></span>
-            <span class="text-[10px] font-bold text-slate-700 leading-tight">Verified Merchant</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <span class="w-7 h-7 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="lock" class="w-4 h-4"></i></span>
-            <span class="text-[10px] font-bold text-slate-700 leading-tight">Protected Pay</span>
-          </div>
-        </div>
-        <!-- Order Summary & Coupon -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm space-y-3.5">
-          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Order Summary</div>
-          <div id="upiOrderSummary" class="flex items-center justify-between gap-3"></div>
-
-          <!-- Price Breakdown & Final Amount -->
-          <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs">
-            <div class="flex items-center justify-between text-slate-600">
-              <span>Original Price</span>
-              <span id="upiSubtotalAmount" class="font-semibold text-slate-800">₹0</span>
+      <section id="upiStepPay" class="w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-start">
+        <div class="w-full flex flex-col gap-4 min-w-0">
+          <!-- Customer Trust Strip -->
+          <div class="grid grid-cols-3 gap-2 bg-white border border-emerald-200/80 rounded-2xl p-2.5 sm:p-3 shadow-sm text-center w-full">
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+              <span class="text-[10px] sm:text-[11px] font-bold text-slate-700 leading-tight">100% Safe UPI</span>
             </div>
-            <div id="upiDiscountRow" class="hidden flex items-center justify-between text-emerald-600">
-              <span id="upiDiscountLabel" class="font-semibold">Discount</span>
-              <span id="upiDiscountAmount" class="font-bold">-₹0</span>
+            <div class="flex flex-col items-center gap-1 border-x border-slate-100">
+              <span class="w-7 h-7 rounded-full bg-[#EEF1FA] text-[#1A286D] flex items-center justify-center"><i data-lucide="badge-check" class="w-4 h-4"></i></span>
+              <span class="text-[10px] sm:text-[11px] font-bold text-slate-700 leading-tight">Verified Merchant</span>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-dashed border-slate-200 text-sm">
-              <span class="font-extrabold text-slate-900">Final Amount</span>
-              <span id="upiFinalAmount" class="text-lg font-extrabold text-[#1A286D]">₹0</span>
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-7 h-7 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="lock" class="w-4 h-4"></i></span>
+              <span class="text-[10px] sm:text-[11px] font-bold text-slate-700 leading-tight">Protected Pay</span>
             </div>
           </div>
+
+          <!-- Order Summary -->
+          <div class="w-full bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm space-y-3.5">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Order Summary</div>
+            <div id="upiOrderSummary" class="flex items-center justify-between gap-3"></div>
+
+            <!-- Price Breakdown & Final Amount -->
+            <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs sm:text-sm">
+              <div class="flex items-center justify-between text-slate-600">
+                <span>Original Price</span>
+                <span id="upiSubtotalAmount" class="font-semibold text-slate-800">₹0</span>
+              </div>
+              <div id="upiDiscountRow" class="hidden flex items-center justify-between text-emerald-600">
+                <span id="upiDiscountLabel" class="font-semibold">Discount</span>
+                <span id="upiDiscountAmount" class="font-bold">-₹0</span>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-dashed border-slate-200 text-sm sm:text-base">
+                <span class="font-extrabold text-slate-900">Final Amount</span>
+                <span id="upiFinalAmount" class="text-lg sm:text-xl font-extrabold text-[#1A286D]">₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-Minute Countdown Timer -->
+          <div class="w-full flex items-center justify-between bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3">
+            <div class="flex items-center gap-2 text-amber-800 text-xs sm:text-sm font-semibold">
+              <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i> Pay within
+            </div>
+            <span id="upiTimer" class="text-sm font-extrabold text-amber-700 bg-white px-2.5 py-1 rounded-lg border border-amber-200 tabular-nums">05:00</span>
+          </div>
         </div>
 
-        <!-- 5-Minute Countdown Timer -->
-        <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3">
-          <div class="flex items-center gap-2 text-amber-800 text-xs font-semibold">
-            <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i> Pay within
-          </div>
-          <span id="upiTimer" class="text-sm font-extrabold text-amber-700 bg-white px-2.5 py-1 rounded-lg border border-amber-200 tabular-nums">05:00</span>
-        </div>
+        <div class="w-full flex flex-col gap-4 min-w-0">
+          <!-- QR Card -->
+          <div class="w-full bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-5 text-center shadow-sm space-y-4">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-sm font-bold text-slate-900">Scan QR to Pay</span>
+              <span id="upiAmountBadge" class="text-lg font-extrabold text-[#1A286D]">₹0</span>
+            </div>
 
-        <!-- QR Card -->
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-5 text-center shadow-sm space-y-4">
-          <div class="flex items-center justify-between px-1">
-            <span class="text-sm font-bold text-slate-900">Scan QR to Pay</span>
-            <span id="upiAmountBadge" class="text-lg font-extrabold text-[#1A286D]">₹0</span>
-          </div>
+            <div class="w-full max-w-[260px] mx-auto aspect-square bg-white border-2 border-[#D8DCEF] rounded-2xl p-3 flex items-center justify-center shadow-inner">
+              <img id="upiQrImg" src="" alt="Scan to Pay UPI QR Code" class="w-full h-full object-contain rounded-xl" />
+            </div>
 
-          <div class="w-full max-w-[260px] mx-auto aspect-square bg-white border-2 border-[#D8DCEF] rounded-2xl p-3 flex items-center justify-center shadow-inner">
-            <img id="upiQrImg" src="" alt="Scan to Pay UPI QR Code" class="w-full h-full object-contain rounded-xl" />
-          </div>
-
-          <div>
-            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-3">Or pay directly using</p>
-            <div class="grid grid-cols-3 gap-2.5">
-              <a id="upiGpayLink" href="#" class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 bg-white hover:bg-[#EEF0F8] border border-slate-200 hover:border-[#1A286D] rounded-2xl transition-all shadow-sm">
-                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
-                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                </svg>
-                <span class="text-xs font-bold text-slate-800">GPay</span>
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-3">Or pay directly using</p>
+              <div class="grid grid-cols-3 gap-2.5">
+                <a id="upiGpayLink" href="#" class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 bg-white hover:bg-[#EEF0F8] border border-slate-200 hover:border-[#1A286D] rounded-2xl transition-all shadow-sm">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                  </svg>
+                  <span class="text-xs font-bold text-slate-800">GPay</span>
+                </a>
+                <a id="upiPhonepeLink" href="#" class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 bg-white hover:bg-[#EEF0F8] border border-slate-200 hover:border-[#1A286D] rounded-2xl transition-all shadow-sm">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+                    <rect width="24" height="24" rx="12" fill="#5F259F"/>
+                    <path d="M15.4 11.4H13.5V9.1c0-.4-.3-.7-.7-.7h-.9c-.2 0-.4.1-.5.3l-.5.9-.5-1.8c-.1-.3-.3-.4-.6-.4h-.9c-.4 0-.7.3-.7.7v.6c0 .4.3.7.7.7h.3l1.1 3.5H8.5c-.4 0-.7.3-.7.7v.5c0 .4.3.7.7.7h2.4v2.3c0 .4.3.7.7.7h.8c.4 0 .7-.3.7-.7v-2.3h2.3c.4 0 .7-.3.7-.7v-.5c0-.4-.3-.7-.7-.7z" fill="#FFFFFF"/>
+                  </svg>
+                  <span class="text-xs font-bold text-slate-800">PhonePe</span>
+                </a>
+                <a id="upiPaytmLink" href="#" class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 bg-white hover:bg-[#EEF0F8] border border-slate-200 hover:border-[#1A286D] rounded-2xl transition-all shadow-sm">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+                    <rect width="24" height="24" rx="6" fill="#00BAF2"/>
+                    <text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="8.5" font-weight="800">Pay</text>
+                  </svg>
+                  <span class="text-xs font-bold text-slate-800">Paytm</span>
+                </a>
+              </div>
+              <a id="upiGenericLink" href="#" class="mt-3 w-full py-2.5 px-4 bg-[#EEF0F8] hover:bg-[#D8DCEF] text-[#1A286D] font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                <span>Pay via any UPI App</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               </a>
-              <a id="upiPhonepeLink" href="#" class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 bg-white hover:bg-[#EEF0F8] border border-slate-200 hover:border-[#1A286D] rounded-2xl transition-all shadow-sm">
-                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
-                  <rect width="24" height="24" rx="12" fill="#5F259F"/>
-                  <path d="M15.4 11.4H13.5V9.1c0-.4-.3-.7-.7-.7h-.9c-.2 0-.4.1-.5.3l-.5.9-.5-1.8c-.1-.3-.3-.4-.6-.4h-.9c-.4 0-.7.3-.7.7v.6c0 .4.3.7.7.7h.3l1.1 3.5H8.5c-.4 0-.7.3-.7.7v.5c0 .4.3.7.7.7h2.4v2.3c0 .4.3.7.7.7h.8c.4 0 .7-.3.7-.7v-2.3h2.3c.4 0 .7-.3.7-.7v-.5c0-.4-.3-.7-.7-.7z" fill="#FFFFFF"/>
-                </svg>
-                <span class="text-xs font-bold text-slate-800">PhonePe</span>
-              </a>
-              <a id="upiPaytmLink" href="#" class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 bg-white hover:bg-[#EEF0F8] border border-slate-200 hover:border-[#1A286D] rounded-2xl transition-all shadow-sm">
-                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
-                  <rect width="24" height="24" rx="6" fill="#00BAF2"/>
-                  <text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="8.5" font-weight="800">Pay</text>
-                </svg>
-                <span class="text-xs font-bold text-slate-800">Paytm</span>
-              </a>
             </div>
-            <a id="upiGenericLink" href="#" class="mt-3 w-full py-2.5 px-4 bg-[#EEF0F8] hover:bg-[#D8DCEF] text-[#1A286D] font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5">
-              <span>Pay via any UPI App</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
           </div>
-        </div>
 
-        <button id="upiToSubmitBtn" type="button" class="w-full mt-auto py-3.5 rounded-full brand-bg hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-[#1A286D]/30 flex items-center justify-center gap-2">
-          <span>Next</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </button>
+          <button id="upiToSubmitBtn" type="button" class="w-full py-3.5 rounded-full brand-bg hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-[#1A286D]/30 flex items-center justify-center gap-2">
+            <span>Next</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
       </section>
 
       <!-- SCREEN 2: VERIFY PAYMENT & SUBMIT (UTR + SCREENSHOT) -->
-      <section id="upiStepSubmit" class="hidden flex-1 flex flex-col gap-5">
-        <div>
+      <section id="upiStepSubmit" class="hidden w-full max-w-2xl mx-auto flex flex-col gap-4 sm:gap-5 min-w-0">
+        <div class="w-full">
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Verify Payment</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-1">Enter your 12-digit UTR number and upload the payment screenshot.</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-5 shadow-sm">
-          <div>
-            <label for="upiUtrInput" class="block text-xs font-bold text-slate-700 mb-1.5">UTR / Reference Number <span class="text-red-500">*</span></label>
-            <input id="upiUtrInput" type="text" maxlength="12" placeholder="Enter 12-digit UTR number" class="w-full px-4 py-3 text-sm bg-white border border-slate-200 rounded-xl font-semibold tracking-wider focus:outline-none focus:ring-2 focus:ring-[#1A286D]/20 focus:border-[#1A286D]" />
+        <div class="w-full bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-6 space-y-5 shadow-sm">
+          <div class="w-full">
+            <label for="upiUtrInput" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">UTR / Reference Number <span class="text-red-500">*</span></label>
+            <input id="upiUtrInput" type="text" maxlength="12" inputmode="numeric" placeholder="Enter 12-digit UTR number" class="w-full box-border px-4 py-3 sm:py-3.5 text-sm sm:text-base bg-white border border-slate-200 rounded-xl font-semibold tracking-wider focus:outline-none focus:ring-2 focus:ring-[#1A286D]/20 focus:border-[#1A286D]" />
             <p id="upiUtrError" class="hidden text-[11px] font-semibold text-red-500 mt-1">Please enter a valid 12-digit UTR number.</p>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">Upload Payment Screenshot <span class="text-red-500">*</span></label>
-            <label for="upiScreenshotInput" class="flex flex-col items-center justify-center w-full border-2 border-dashed border-[#B5BDDF] hover:border-[#1A286D] bg-[#EEF0F8]/50 rounded-2xl p-5 cursor-pointer transition-colors text-center">
+          <div class="w-full">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Upload Payment Screenshot <span class="text-red-500">*</span></label>
+            <label for="upiScreenshotInput" class="flex flex-col items-center justify-center w-full box-border border-2 border-dashed border-[#B5BDDF] hover:border-[#1A286D] bg-[#EEF0F8]/50 rounded-2xl p-5 sm:p-7 cursor-pointer transition-colors text-center">
               <input id="upiScreenshotInput" type="file" accept="image/*" class="hidden" />
               <div id="upiUploadPlaceholder" class="flex flex-col items-center gap-2">
                 <span class="w-11 h-11 rounded-full bg-white text-[#1A286D] flex items-center justify-center shadow-sm border border-slate-200">
                   <i data-lucide="upload" class="w-5 h-5"></i>
                 </span>
                 <div>
-                  <p class="text-xs font-bold text-slate-800">Click to upload screenshot</p>
+                  <p class="text-xs sm:text-sm font-bold text-slate-800">Click to upload screenshot</p>
                   <p class="text-[11px] text-slate-500 mt-0.5">PNG, JPG or JPEG</p>
                 </div>
               </div>
               <div id="upiUploadPreviewWrap" class="hidden w-full">
-                <img id="upiScreenshotPreview" src="" alt="Payment Screenshot Preview" class="w-full max-h-48 object-contain rounded-xl border border-slate-200 bg-white mb-2" />
+                <img id="upiScreenshotPreview" src="" alt="Payment Screenshot Preview" class="w-full max-h-56 object-contain rounded-xl border border-slate-200 bg-white mb-2" />
                 <p id="upiScreenshotName" class="text-[11px] font-semibold text-[#1A286D] truncate"></p>
                 <p class="text-[10px] text-slate-500 mt-0.5">Tap to change image</p>
               </div>
@@ -1114,15 +1114,21 @@
           </div>
         </div>
 
-        <div class="mt-auto pt-4 border-t border-slate-200/70 space-y-3">
-          <div class="flex items-center justify-between text-sm">
+        <div class="w-full bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between text-sm sm:text-base">
             <span class="font-semibold text-slate-800">Amount Paid</span>
-            <span id="upiSubmitAmount" class="text-xl font-extrabold text-[#1A286D]">₹0</span>
+            <span id="upiSubmitAmount" class="text-xl sm:text-2xl font-extrabold text-[#1A286D]">₹0</span>
           </div>
-          <button id="upiSubmitProofBtn" type="button" class="w-full py-3.5 rounded-full brand-bg hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-[#1A286D]/30 flex items-center justify-center gap-2">
-            <span>Submit for Approval</span>
-            <i data-lucide="check" class="w-4 h-4 text-emerald-300"></i>
-          </button>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button id="upiBackToQrBtn" type="button" class="w-full sm:w-auto sm:px-6 py-3 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm flex items-center justify-center gap-1.5">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>Back to QR</span>
+            </button>
+            <button id="upiSubmitProofBtn" type="button" class="flex-1 py-3.5 rounded-full brand-bg hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-lg shadow-[#1A286D]/30 flex items-center justify-center gap-2">
+              <span>Submit for Approval</span>
+              <i data-lucide="check" class="w-4 h-4 text-emerald-300"></i>
+            </button>
+          </div>
         </div>
       </section>
     </div>
@@ -1151,76 +1157,7 @@
     </div>
   </div>
 
-  <!-- ==================== FULL PAGE: REFERRAL PROGRAM ==================== -->
-  <div id="referralOverlay" class="hidden fixed inset-0 z-[52] bg-[#F5F7FB] flex flex-col overflow-hidden">
-    <header class="brand-bg text-white h-16 px-4 sm:px-6 flex items-center justify-between shrink-0 shadow-sm">
-      <button id="refCloseBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-white/15 text-sm font-semibold">
-        <i data-lucide="chevron-left" class="w-5 h-5"></i> Back
-      </button>
-      <span class="font-extrabold text-sm sm:text-base tracking-tight">Referral Program</span>
-      <span class="w-10"></span>
-    </header>
 
-    <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-5">
-      <div class="max-w-3xl mx-auto space-y-4">
-        <!-- Hero Referral Link Card -->
-        <div class="bg-gradient-to-br from-[#1A286D] to-[#2B43A8] text-white rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase">Refer & Earn</span>
-              <h2 class="text-lg sm:text-xl font-extrabold mt-2">Share eBooks, Earn Rewards!</h2>
-              <p id="refRuleSummary" class="text-xs text-white/85 mt-1">Earn ₹10 per signup + ₹50 per eBook purchase. Friends get 15% OFF.</p>
-            </div>
-            <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0"><i data-lucide="gift" class="w-6 h-6 text-amber-300"></i></span>
-          </div>
-
-          <div class="bg-white/10 border border-white/20 rounded-2xl p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-[10px] uppercase tracking-wider text-white/70 font-bold">Your Referral Code</div>
-              <div id="userRefCodeDisplay" class="font-mono font-extrabold text-base tracking-widest text-amber-300">LV-GUEST01</div>
-            </div>
-            <button id="copyUserRefLinkBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0">Copy Link</button>
-          </div>
-          <div class="flex items-center gap-2">
-            <input id="userRefLinkInput" readonly class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white/15 border border-white/20 text-[11px] font-mono text-white" value="" />
-            <a id="shareRefWhatsappBtn" href="#" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shrink-0">WhatsApp</a>
-          </div>
-        </div>
-
-        <!-- Summary Stats -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 text-center shadow-sm">
-            <div id="refStatLimit" class="text-lg font-extrabold text-[#1A286D]">50</div>
-            <div class="text-[10px] font-bold text-slate-500 uppercase mt-0.5">Share Limit / Book</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 text-center shadow-sm">
-            <div id="refStatJoined" class="text-lg font-extrabold text-slate-900">0</div>
-            <div class="text-[10px] font-bold text-slate-500 uppercase mt-0.5">Registered</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 text-center shadow-sm">
-            <div id="refStatBought" class="text-lg font-extrabold text-emerald-600">0</div>
-            <div class="text-[10px] font-bold text-slate-500 uppercase mt-0.5">eBooks Bought</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 text-center shadow-sm">
-            <div id="refStatEarned" class="text-lg font-extrabold text-amber-600">₹0</div>
-            <div class="text-[10px] font-bold text-slate-500 uppercase mt-0.5">Total Reward</div>
-          </div>
-        </div>
-
-        <!-- Referred Friends Status List -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-          <div class="font-extrabold text-sm text-slate-900">Your Referral Status</div>
-          <div id="refFriendsList" class="space-y-2.5 text-xs"></div>
-        </div>
-
-        <!-- Share eBook Specific Referral Links -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-          <div class="font-extrabold text-sm text-slate-900">Share eBook Referral Links</div>
-          <div id="refEbookShareList" class="space-y-2 text-xs"></div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
@@ -2196,146 +2133,7 @@
       if (currentView === "library") renderLibrary();
     }
 
-      // ==================== REFERRAL PROGRAM ====================
-    const REFERRALS_KEY = "learnvault_referrals_v1";
-    const REF_CONFIG_KEY = "learnvault_referral_config_v1";
-
-    function getRefConfig() {
-      try {
-        const c = JSON.parse(localStorage.getItem(REF_CONFIG_KEY) || "null");
-        if (c && typeof c === "object") return c;
-      } catch {}
-      return { signupBonus: 10, purchaseBonus: 50, friendDiscount: 15, maxPerEbook: 50 };
-    }
-    function getReferrals() {
-      try {
-        const r = JSON.parse(localStorage.getItem(REFERRALS_KEY) || "null");
-        if (Array.isArray(r)) return r;
-      } catch {}
-      return [];
-    }
-    function saveReferrals(list) {
-      try { localStorage.setItem(REFERRALS_KEY, JSON.stringify(list)); } catch {}
-    }
-    function getUserRefCode(u) {
-      if (!u || !u.email) return "LV-GUEST01";
-      const cleanName = (u.name || u.email.split("@")[0]).replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 5) || "USER";
-      const hash = Math.abs(Array.from(u.email).reduce((a, ch) => ((a << 5) - a) + ch.charCodeAt(0), 0)) % 900 + 100;
-      return `LV-${cleanName}${hash}`;
-    }
-    function openReferralPage() {
-      if (!currentUser) {
-        requireAuth(() => openReferralPage());
-        return;
-      }
-      const cfg = getRefConfig();
-      const code = getUserRefCode(currentUser);
-      const link = `https://learnvault.app/?ref=${encodeURIComponent(code)}`;
-      document.getElementById("userRefCodeDisplay").textContent = code;
-      document.getElementById("userRefLinkInput").value = link;
-      document.getElementById("refRuleSummary").textContent = `Earn ₹${cfg.signupBonus} per signup + ₹${cfg.purchaseBonus} per eBook purchase. Friends get ${cfg.friendDiscount}% OFF.`;
-      document.getElementById("refStatLimit").textContent = cfg.maxPerEbook;
-      document.getElementById("shareRefWhatsappBtn").href = `https://wa.me/?text=${encodeURIComponent(`Join LearnVault with my referral code ${code} and get ${cfg.friendDiscount}% OFF your first eBook! ${link}`)}`;
-
-      const myRefs = getReferrals().filter(r => r.referrerCode === code || r.referrerEmail === currentUser.email);
-      const bought = myRefs.filter(r => r.purchased);
-      const earned = myRefs.reduce((s, r) => s + Number(r.rewardAmount || 0), 0);
-      document.getElementById("refStatJoined").textContent = myRefs.length;
-      document.getElementById("refStatBought").textContent = bought.length;
-      document.getElementById("refStatEarned").textContent = formatINR(earned);
-
-      const listEl = document.getElementById("refFriendsList");
-      if (!myRefs.length) {
-        listEl.innerHTML = `<div class="text-slate-500 text-center py-5 bg-slate-50 rounded-xl border border-dashed border-slate-200">No referrals yet. Share your link to start earning rewards!</div>`;
-      } else {
-        listEl.innerHTML = myRefs.map(r => `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="min-w-0">
-              <div class="font-bold text-slate-900 truncate">${escapeHtml(r.friendName || r.friendEmail)}</div>
-              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(r.friendEmail)} • ${escapeHtml(r.date || "Today")}</div>
-              <div class="text-[11px] font-semibold mt-0.5 ${r.purchased ? "text-emerald-700" : "text-amber-700"}">
-                ${r.purchased ? `Purchased: ${escapeHtml(r.ebookTitle || "eBook")} (${formatINR(r.paymentAmount)})` : "Registered • Waiting for eBook purchase"}
-              </div>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.purchased ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${r.purchased ? "Purchased" : "Registered"}</span>
-              <div class="text-xs font-extrabold text-[#1A286D] mt-1">+${formatINR(r.rewardAmount || 0)}</div>
-            </div>
-          </div>`).join("");
-      }
-
-      const ebooks = state.items.filter(i => i.type === "ebook");
-      document.getElementById("refEbookShareList").innerHTML = ebooks.slice(0, 6).map(b => {
-        const bookLink = `https://learnvault.app/ebook/${b.id}?ref=${encodeURIComponent(code)}`;
-        return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="min-w-0">
-              <div class="font-bold text-slate-900 truncate">${escapeHtml(b.title)}</div>
-              <div class="text-[10px] text-slate-500">Max ${cfg.maxPerEbook} shares • Reward ${formatINR(cfg.purchaseBonus)}</div>
-            </div>
-            <button type="button" data-copy-ref-link="${escapeHtml(bookLink)}" class="px-3 py-1.5 rounded-lg bg-[#1A286D] text-white text-[10px] font-bold shrink-0">Copy</button>
-          </div>`;
-      }).join("");
-
-      document.getElementById("referralOverlay").classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function recordReferralOnSignup(newUser, refCodeInput) {
-      const refCode = String(refCodeInput || "").trim().toUpperCase();
-      if (!refCode) return;
-      const cfg = getRefConfig();
-      const users = getDemoUsers();
-      const referrer = users.find(u => getUserRefCode(u) === refCode);
-      const list = getReferrals();
-      list.unshift({
-        id: "REF-" + Date.now(),
-        referrerId: referrer ? (referrer.email || "USER") : "REF-USER",
-        referrerName: referrer ? referrer.name : "Referrer",
-        referrerEmail: referrer ? referrer.email : refCode,
-        referrerCode: refCode,
-        friendName: newUser.name,
-        friendEmail: newUser.email,
-        date: new Date().toISOString().slice(0, 10),
-        registered: true,
-        purchased: false,
-        ebookTitle: "",
-        paymentAmount: 0,
-        rewardAmount: Number(cfg.signupBonus || 10),
-        rewardStatus: "Pending"
-      });
-      saveReferrals(list);
-    }
-
-    document.getElementById("refCloseBtn").addEventListener("click", () => {
-      document.getElementById("referralOverlay").classList.add("hidden");
-      document.body.style.overflow = "";
-    });
-    document.getElementById("mobileReferralBtn").addEventListener("click", () => {
-      document.getElementById("mobileMenu").classList.add("hidden");
-      openReferralPage();
-    });
-    const dropRefBtn = document.getElementById("dropReferralBtn");
-    if (dropRefBtn) {
-      dropRefBtn.addEventListener("click", () => {
-        document.getElementById("userDropdown").classList.add("hidden");
-        openReferralPage();
-      });
-    }
-    document.getElementById("copyUserRefLinkBtn").addEventListener("click", () => {
-      const val = document.getElementById("userRefLinkInput").value;
-      if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
-      showToast("Referral link copied!", "success");
-    });
-    document.addEventListener("click", e => {
-      const b = e.target.closest("[data-copy-ref-link]");
-      if (b) {
-        const u = b.getAttribute("data-copy-ref-link");
-        if (navigator.clipboard) navigator.clipboard.writeText(u).catch(() => {});
-        showToast("eBook referral link copied!", "success");
-      }
-    });
+    
 
 
 
@@ -2540,7 +2338,6 @@
             users.push({ name, email, dob, joined, ownedCount: 0 });
             saveDemoUsers(users);
           }
-          recordReferralOnSignup({ name, email }, document.getElementById("regRefCode").value);
           await finishAuthSuccess({ uid: cred.user.uid, name, email: cred.user.email, dob }, "Account created successfully!");
         } catch (err) {
           showAuthError(err.message || "Registration failed.");
@@ -2557,7 +2354,6 @@
         try {
           users.push({ name, email, dob, joined, ownedCount: 0, password });
           saveDemoUsers(users);
-          recordReferralOnSignup({ name, email }, document.getElementById("regRefCode").value);
           await finishAuthSuccess({ name, email, dob, joined }, `Account created! Welcome, ${name}.`);
         } finally {
           if (submitBtn) submitBtn.disabled = false;
@@ -3064,6 +2860,82 @@
     updateNavBadges();
     switchView("explore");
     startAutoSlide();
+  
+    // ==================== BROWSER & HARDWARE BACK NAVIGATION ====================
+    let _lvBackGuard = false;
+    function pushNavState(tag) {
+      if (_lvBackGuard) return;
+      try {
+        history.pushState({ lv: tag, ts: Date.now() }, "", "#" + tag);
+      } catch (e) {}
+    }
+
+    const _origOpenProd = openProductPage;
+    openProductPage = function(itemId) {
+      _origOpenProd(itemId);
+      pushNavState("ebook");
+    };
+    const _origOpenUpi = openUpiCheckout;
+    openUpiCheckout = function(itemId) {
+      _origOpenUpi(itemId);
+      pushNavState("payment");
+    };
+    const _origSetUpiStep = setUpiStep;
+    setUpiStep = function(step) {
+      _origSetUpiStep(step);
+      if (step === 2 && !document.getElementById("upiCheckoutOverlay").classList.contains("hidden")) {
+        pushNavState("verify-payment");
+      }
+    };
+    const _origOpenAuth = openAuthModal;
+    openAuthModal = function(mode = "login") {
+      _origOpenAuth(mode);
+      pushNavState("auth");
+    };
+    const _origSwitchView = switchView;
+    switchView = function(view) {
+      _origSwitchView(view);
+      if (view !== "explore") pushNavState(view);
+    };
+
+    const libBackBtn = document.getElementById("libBackBtn");
+    if (libBackBtn) {
+      libBackBtn.addEventListener("click", () => switchView("explore"));
+    }
+    const upiBackToQrBtn = document.getElementById("upiBackToQrBtn");
+    if (upiBackToQrBtn) {
+      upiBackToQrBtn.addEventListener("click", () => {
+        _lvBackGuard = true;
+        _origSetUpiStep(1);
+        _lvBackGuard = false;
+      });
+    }
+
+    window.addEventListener("popstate", () => {
+      _lvBackGuard = true;
+      try {
+        const orderModal = document.getElementById("upiOrderModal");
+        const upiOverlay = document.getElementById("upiCheckoutOverlay");
+        const prodOverlay = document.getElementById("productPageOverlay");
+        const authModal = document.getElementById("authModal");
+
+        if (orderModal && !orderModal.classList.contains("hidden")) {
+          orderModal.classList.add("hidden");
+        } else if (upiOverlay && !upiOverlay.classList.contains("hidden")) {
+          if (upiStep === 2) _origSetUpiStep(1);
+          else closeUpiCheckout();
+        } else if (prodOverlay && !prodOverlay.classList.contains("hidden")) {
+          closeProductPage();
+        } else if (authModal && !authModal.classList.contains("hidden")) {
+          closeAuthModal();
+        } else if (currentView !== "explore") {
+          _origSwitchView("explore");
+        }
+      } finally {
+        _lvBackGuard = false;
+      }
+    });
+
   </script>
 </body>
 </html>
